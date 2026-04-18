@@ -228,9 +228,20 @@ public class UserService {
     }
 
     private String resolveAuthorName(Message message) {
-        Member member = message.getMember();
-        if (member != null) {
-            return member.getEffectiveName();
+        if (message.isFromGuild()) {
+            Member member = message.getMember();
+            if (member != null) {
+                return member.getEffectiveName();
+            }
+
+            try {
+                Member retrievedMember = message.getGuild().retrieveMemberById(message.getAuthor().getId()).complete();
+                if (retrievedMember != null) {
+                    return retrievedMember.getEffectiveName();
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to the username if the member is not resolvable.
+            }
         }
         return message.getAuthor().getName();
     }

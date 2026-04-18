@@ -9,7 +9,6 @@ import net.dv8tion.jda.api.entities.channel.middleman.MessageChannel;
 import net.dv8tion.jda.api.entities.emoji.Emoji;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -318,9 +317,20 @@ public class MessageService {
     }
 
     private String resolveAuthorName(Message message) {
-        Member member = message.getMember();
-        if (member != null) {
-            return member.getEffectiveName();
+        if (message.isFromGuild()) {
+            Member member = message.getMember();
+            if (member != null) {
+                return member.getEffectiveName();
+            }
+
+            try {
+                Member retrievedMember = message.getGuild().retrieveMemberById(message.getAuthor().getId()).complete();
+                if (retrievedMember != null) {
+                    return retrievedMember.getEffectiveName();
+                }
+            } catch (RuntimeException ignored) {
+                // Fall back to the username if the member is not resolvable.
+            }
         }
         return message.getAuthor().getName();
     }
