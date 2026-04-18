@@ -1,6 +1,7 @@
 package dev.saseq.services;
 
 import net.dv8tion.jda.api.JDA;
+import net.dv8tion.jda.api.entities.Member;
 import net.dv8tion.jda.api.entities.Message;
 import net.dv8tion.jda.api.entities.channel.concrete.TextChannel;
 import net.dv8tion.jda.api.entities.channel.concrete.ThreadChannel;
@@ -296,7 +297,7 @@ public class MessageService {
     private List<String> formatMessages(List<Message> messages) {
         return messages.stream()
                 .map(m -> {
-                    String authorName = m.getAuthor().getName();
+                    String authorName = resolveAuthorName(m);
                     String timestamp = m.getTimeCreated().toString();
                     String content = m.getContentDisplay();
                     String msgId = m.getId();
@@ -314,6 +315,14 @@ public class MessageService {
 
                     return sb.toString();
                 }).toList();
+    }
+
+    private String resolveAuthorName(Message message) {
+        Member member = message.getMember();
+        if (member != null) {
+            return member.getEffectiveName();
+        }
+        return message.getAuthor().getName();
     }
 
     private String formatFileSize(int bytes) {

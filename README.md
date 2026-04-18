@@ -38,6 +38,9 @@ export SPRING_PROFILES_ACTIVE=http
 
 > [!IMPORTANT]
 > Instructions for creating a Discord bot and retrieving its token can be found [here](https://discordjs.guide/legacy/preparations/app-setup).
+> 
+> Before starting the server, enable the bot's required privileged gateway intents in the Discord Developer Portal.
+> This project requires `SERVER MEMBERS INTENT` and `PRESENCE INTENT` to connect successfully.
 
 > [!TIP]
 > The `DISCORD_GUILD_ID` env variable is optional.
@@ -92,6 +95,9 @@ docker compose up -d --build
 docker ps --filter name=discord-mcp
 curl -fsS http://localhost:8085/actuator/health
 ```
+
+> [!TIP]
+> If the container logs `CloseCode[DISALLOWED_INTENTS](code=4014, meaning=Disallowed intents...)`, the bot is missing one or more privileged gateway intents in the Discord Developer Portal.
 
 Default MCP endpoint URL (HTTP profile): `http://localhost:8085/mcp`
 
