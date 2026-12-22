@@ -328,7 +328,7 @@ Remote MCP Connector:
 - [`send_message`](): Send a message to a specific channel
 - [`edit_message`](): Edit a message from a specific channel
 - [`delete_message`](): Delete a message from a specific channel
-- [`read_messages`](): Read recent message history from a specific channel (includes attachment metadata)
+- [`read_messages`](): Read recent message history from a specific channel (includes author IDs and attachment metadata; optional `excludeAuthorIds` leaves out messages by user ID)
 - [`add_reaction`](): Add a reaction (emoji) to a specific message
 - [`remove_reaction`](): Remove a specified reaction (emoji) from a message
 
